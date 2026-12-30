@@ -1,0 +1,25 @@
+name = "Live Chat"
+description = "A live chat widget you own. One script tag puts a chat bubble on any site. Visitors get instant answers drawn from your own help articles, with the AI answering only from what you wrote. When it can't help, the chat hands off to you: the team gets an email, replies land back in the visitor's widget, and if they've left, the reply goes to their inbox. Knowledge base, inbox, and widget in one project, on your own Postgres. Ships with demo chats so first paint is the real product."
+tagline = "The chat bubble for your site — answers from your docs, humans one click away."
+
+# Agent replies from the console can also go out by email when the visitor
+# left an address and closed the tab. Auto-notifications to the team on
+# human handoff ride the same channel. Works on the platform identity with
+# no key; verify a domain under Email Domains to send as yourself.
+[email]
+required = true
+description = "Notifies the team on human handoff and delivers replies to visitors who left an email."
+
+# Optional AI. With a key connected, the widget answers instantly from your
+# knowledge base articles (and says so when it can't). With no key, every
+# chat goes straight to the team and the widget promises a human reply.
+[ai]
+required = false
+description = "Optional — powers instant answers from your knowledge base. Without a key, chats go straight to the team."
+
+# Hourly tidy: close chats idle for 24h+ so the inbox reflects reality.
+# Chats that wait for the team stay; one mail names those no mail has named yet.
+[[cron]]
+path     = "/api/cron/tidy"
+schedule = "30 * * * *"
+description = "Close chats idle for more than a day, and mail the team about visitors still waiting."
